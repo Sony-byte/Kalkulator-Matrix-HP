@@ -235,3 +235,60 @@ body[data-device="mobile"] .example-solution-grid {
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
+
+/* Navigasi cepat materi (1. Operasi, 2. Transpose, dst.) */
+body[data-device="mobile"] .learning-toc {
+  position: sticky;
+  top: 66px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 8px;
+  margin: 0 -2px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 246, 251, 0.96) 70%,
+    rgba(244, 246, 251, 0)
+  );
+}
+
+body[data-device="mobile"] .learning-toc::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-device="mobile"] .learning-toc a {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+body[data-device="mobile"] .learning-toc a:active,
+body[data-device="mobile"] .learning-toc a.is-active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* Sesuaikan jarak scroll agar judul kartu tidak tertutup topbar + TOC */
+body[data-page="learning"] .learning-card {
+  scroll-margin-top: 118px;
+}
