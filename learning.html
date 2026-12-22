@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Learning — Rumus Matriks</title>
+  <title>Learning — Rumus Matriks (Mobile)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="learning" data-device="mobile">
@@ -29,11 +29,23 @@
       <header class="topbar">
         <button type="button" class="btn btn-ghost sidebar-toggle-btn" id="btnToggleSidebar" aria-expanded="false">☰</button>
         <div class="topbar-heading">
-          <h2>Learning</h2>
-          <p>Pengertian, rumus &amp; contoh soal</p>
+          <h2>Learning — Rumus</h2>
+          <p>Pengertian, notasi &amp; alur langkah matriks</p>
         </div>
-        <a class="btn btn-primary btn-sm" href="tryon.html">Hitung</a>
+        <a class="btn btn-primary btn-sm" href="tryon.html">Try On</a>
       </header>
+
+      <!-- Navigasi cepat antar materi di HP -->
+      <nav class="learning-toc" aria-label="Daftar materi">
+        <a href="#materi-1">1. Operasi</a>
+        <a href="#materi-2">2. Transpose</a>
+        <a href="#materi-3">3. Determinan</a>
+        <a href="#materi-4">4. OBE &amp; SPL</a>
+        <a href="#materi-5">5. Invers</a>
+        <a href="#materi-6">6. Cramer</a>
+        <a href="#materi-7">7. Norma</a>
+        <a href="#materi-8">8. Titik</a>
+      </nav>
 
       <div class="learning-list" id="learningContent"></div>
     </main>
@@ -45,6 +57,41 @@
     <a class="active" href="learning.html">📘<span>Learning</span></a>
     <a href="tryon.html">🧮<span>Try On</span></a>
   </nav>
+
   <script src="app.js"></script>
+  <script>
+    // Tambahkan anchor ID & tombol "Salin Penyelesaian" setelah renderLearning() di app.js
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll("#learningContent .learning-card");
+      cards.forEach((card, idx) => {
+        card.id = `materi-${idx + 1}`;
+        const solBox = card.querySelector(".solution-box");
+        const solCol = solBox?.parentElement;
+        if (solBox && solCol && !solCol.querySelector(".copy-sol-btn")) {
+          const label = solCol.querySelector(".learning-sub-label");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-sol-btn";
+          btn.textContent = "Salin";
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(solBox.textContent.trim());
+              btn.textContent = "Tersalin ✓";
+              setTimeout(() => (btn.textContent = "Salin"), 1400);
+            } catch (_) {
+              btn.textContent = "Gagal";
+              setTimeout(() => (btn.textContent = "Salin"), 1400);
+            }
+          });
+          if (label) {
+            const row = document.createElement("div");
+            row.className = "label-action-row";
+            label.replaceWith(row);
+            row.append(label, btn);
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>
