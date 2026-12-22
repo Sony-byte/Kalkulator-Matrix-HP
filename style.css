@@ -191,3 +191,47 @@ pre.matrix-view { background: #0f172a; color: #e2e8f0; padding: 10px; border-rad
   gap: 2px; color: #94a3b8; font-size: 0.7rem; font-weight: 600;
 }
 .bottom-nav a.active { color: #60a5fa; }
+
+/* Kunci lebar halaman & cegah overflow horizontal di HP */
+html,
+body[data-device="mobile"] {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body[data-device="mobile"] .app-layout,
+body[data-device="mobile"] .main-content,
+body[data-device="mobile"] .view-section,
+body[data-device="mobile"] .learning-list,
+body[data-device="mobile"] .learning-card,
+body[data-device="mobile"] .example-solution-grid,
+body[data-device="mobile"] .es-col {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Kotak Rumus hitam, Contoh Soal, dan Penyelesaian agar tidak ngegeser ke pinggir */
+body[data-device="mobile"] .formula-box,
+body[data-device="mobile"] .example-box,
+body[data-device="mobile"] .solution-box {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: pre-wrap;       /* turun baris otomatis sesuai lebar HP */
+  overflow-wrap: anywhere;     /* cegah rumus/token panjang mendorong lebar */
+  word-break: break-word;
+  overflow-x: auto;            /* tetap aman jika ada blok yang sangat rapat */
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+}
+
+/* Pastikan grid Contoh Soal & Penyelesaian selalu 1 kolom penuh di HP */
+body[data-device="mobile"] .example-solution-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
